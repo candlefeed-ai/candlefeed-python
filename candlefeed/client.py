@@ -1335,8 +1335,9 @@ class CandleFeed:
 
         ``dataset`` is ``"book"`` (hourly diff files plus the day's REST snapshots) or ``"trades"``
         (one file of raw tick trades). Binance USD-M perpetuals, UTC days, at most 31 days per call.
-        Pro and Enterprise get every day; other plans get the 1st of each month, up to 10 GiB of
-        new files per month.
+        Pro and Enterprise get every recorded day; other plans get the 1st of each month from 1 July to
+        1 November 2026 (1 October and 1 November 2026 only for the fifteen symbols added on 26 September),
+        up to 10 GiB of new files per month. Order book recording ended on 29 November 2026.
 
         Returns the raw response: ``days`` (each with ``files``: name, key, size, sha256, url, rows,
         and a QC ``summary``), ``missing`` (days not available, with a reason) and ``usage``.
@@ -1398,7 +1399,8 @@ class CandleFeed:
         the API reported; otherwise the ``.part`` file is deleted. Files already on disk with a matching
         size (and, with ``verify=True``, hash) are skipped, so a rerun resumes. Network errors and 5xx responses are retried with backoff, and expired links
         are refreshed. Days the API can't serve are returned under ``missing``, not raised. Below Pro, where
-        only the 1st of each month is served, a 31-day part of the range with no 1st in it is listed under
+        only the 1st of each month is served (sample days run from 1 July to 1 November 2026; 1 October and
+        1 November 2026 only for the fifteen symbols added on 26 September), a 31-day part of the range with no 1st in it is listed under
         ``missing`` with reason ``plan_restricted``; a whole range without a 1st still raises
         ``TierRestrictedError``.
 

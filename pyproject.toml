@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "candlefeed"
-version = "0.3.8"
+version = "0.3.9"
 description = "Official Python client for the CandleFeed crypto market-data API — OHLCV, funding, open interest, liquidations, basis, Deribit options across Binance, Bybit, OKX, dYdX, Hyperliquid and Huobi. Returns pandas DataFrames."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -30,7 +30,7 @@ keywords = [
     "hftbacktest",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 7 - Inactive",
     "Intended Audience :: Financial and Insurance Industry",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",

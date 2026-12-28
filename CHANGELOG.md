@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.9
+
+- README-only release: a notice at the top says CandleFeed closed on 31 December 2026 at 23:59 UTC and this
+  package can no longer fetch data (its offline tools don't call the API). Classifier set to "Development Status :: 7 - Inactive". No code changes.
+
 ## 0.3.8
 
 - New `candlefeed-hftbacktest` command (also `candlefeed.hftbacktest.convert_l2()`): converts downloaded order-book
